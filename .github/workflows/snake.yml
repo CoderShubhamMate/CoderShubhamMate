@@ -30,8 +30,7 @@ jobs:
         env:
           STEP_SECONDS: "0.08"
           GH_USER: CoderShubhamMate
-          # Uses a personal access token if you add one called GH_PAT, otherwise the default token
-          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OUT_DIR: dist
           # ---- optional game tuning (uncomment to change) ----
           # STAR_MIN: "8"            # min contributions in a day to become a star (default: auto)
@@ -44,7 +43,7 @@ jobs:
         run: node .github/scripts/generate-profile.mjs
         env:
           GH_USER: CoderShubhamMate
-          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OUT_DIR: dist
       
       - name: Generate work summary (public + private counts)

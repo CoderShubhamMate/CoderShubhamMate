@@ -50,7 +50,7 @@ jobs:
         run: node .github/scripts/generate-work.mjs
         env:
           GH_USER: CoderShubhamMate
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
           OUT_DIR: dist
       
       - name: Push SVGs to output branch
